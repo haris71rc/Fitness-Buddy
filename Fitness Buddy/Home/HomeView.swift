@@ -11,9 +11,14 @@ struct HomeView: View {
     @State var clories: Int = 50
     @State var active: Int = 44
     @State var stand: Int = 4
+    
+    var mockData = [
+        Activity(id: 0, title: "Today Steps", subtitle: "Goal 10,000", image: "figure.walk", tintColor: .green, amount: "6,121"),
+        Activity(id: 1, title: "Today Steps", subtitle: "Goal 12,000", image: "figure.walk", tintColor: .red, amount: "2,121")
+    ]
     var body: some View {
         ScrollView(showsIndicators: false) {
-            VStack{
+            VStack(alignment:.leading){
                 Text("Welcome")
                     .font(.largeTitle)
                     .padding()
@@ -67,6 +72,34 @@ struct HomeView: View {
                     Spacer()
                 }
                 .padding()
+                
+                HStack{
+                    Text("Fitness Activity")
+                        .font(.title2)
+                    Spacer()
+                    Button {
+                        print("see more")
+                    } label: {
+                        Text("See More")
+                            .foregroundStyle(.white)
+                            .background(
+                                RoundedRectangle(cornerRadius: 5111, style: .circular)
+                                    .foregroundColor(Color(.blue))
+                            )
+                        
+                    }
+                    .buttonStyle(.glassProminent)
+
+                }
+                .padding(.horizontal)
+                
+                LazyVGrid(columns: Array(repeating: GridItem(spacing:8), count: 2)) {
+                    ForEach(mockData,id: \.id) { data in
+                        ActivityCard(activity: data)
+                    }
+                  
+                }
+                .padding(.horizontal)
             }
         }
     }
