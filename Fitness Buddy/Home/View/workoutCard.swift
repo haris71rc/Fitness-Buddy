@@ -7,15 +7,7 @@
 
 import SwiftUI
 
-struct Workout{
-    let id: Int
-    let image: String
-    let title: String
-    let tintColor: Color
-    let duration: String
-    let date: String
-    let calories: String
-}
+
 
 struct workoutCard: View {
     

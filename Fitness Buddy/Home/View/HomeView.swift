@@ -8,22 +8,10 @@
 import SwiftUI
 
 struct HomeView: View {
-    @State var clories: Int = 50
-    @State var active: Int = 44
-    @State var stand: Int = 4
     
-    var mockData = [
-        Activity(id: 0, title: "Today Steps", subtitle: "Goal 10,000", image: "figure.walk", tintColor: .green, amount: "6,121"),
-        Activity(id: 1, title: "Today Steps", subtitle: "Goal 12,000", image: "figure.walk", tintColor: .red, amount: "2,121")
-    ]
     
-    var workoutMockData = [
-        Workout(id: 0, image: "figure.run", title: "Running", tintColor: Color.green, duration: "23 Mins", date: "Aug 3", calories: "23 kCal"),
-        Workout(id: 1, image: "figure.run", title: "Running", tintColor: Color.green, duration: "23 Mins", date: "Aug 5", calories: "23 kCal"),
-        Workout(id: 2, image: "figure.run", title: "Running", tintColor: Color.green, duration: "23 Mins", date: "Aug 7", calories: "23 kCal"),
-        Workout(id: 3, image: "figure.run", title: "Running", tintColor: Color.green, duration: "23 Mins", date: "Aug 9", calories: "23 kCal"),
-        Workout(id: 4, image: "figure.run", title: "Running", tintColor: Color.green, duration: "23 Mins", date: "Aug 30", calories: "23 kCal")
-    ]
+    @StateObject var viewmodel = homeVM()
+    
     var body: some View {
         NavigationStack {
             ScrollView(showsIndicators: false) {
@@ -41,7 +29,7 @@ struct HomeView: View {
                                     .bold()
                                     .foregroundStyle(.red)
                                 
-                                Text("123 kcal")
+                                Text("\(viewmodel.clories) kcal")
                                     .bold()
                             }
                             .padding(.bottom)
@@ -52,7 +40,7 @@ struct HomeView: View {
                                     .bold()
                                     .foregroundStyle(.green)
                                 
-                                Text("52 mins")
+                                Text("\(viewmodel.active) mins")
                                     .bold()
                             }
                             .padding(.bottom)
@@ -63,7 +51,7 @@ struct HomeView: View {
                                     .bold()
                                     .foregroundStyle(.blue)
                                 
-                                Text("8 hours")
+                                Text("\(viewmodel.stand) hours")
                                     .bold()
                             }
                             .padding(.bottom)
@@ -71,10 +59,10 @@ struct HomeView: View {
                         Spacer()
                         
                         ZStack{
-                            ProgressCircleView(progress: $clories, goal: 60, progressColor: .red)
-                            ProgressCircleView(progress: $active, goal: 60, progressColor: .green)
+                            ProgressCircleView(progress: $viewmodel.clories, goal: 60, progressColor: .red)
+                            ProgressCircleView(progress: $viewmodel.active, goal: 60, progressColor: .green)
                                 .padding(.all,20)
-                            ProgressCircleView(progress: $stand, goal: 7, progressColor: .blue)
+                            ProgressCircleView(progress: $viewmodel.stand, goal: 7, progressColor: .blue)
                                 .padding(.all,40)
                         }
                         .padding(.horizontal)
@@ -103,7 +91,7 @@ struct HomeView: View {
                     .padding(.horizontal)
                     
                     LazyVGrid(columns: Array(repeating: GridItem(spacing:8), count: 2)) {
-                        ForEach(mockData,id: \.id) { data in
+                        ForEach(viewmodel.mockData,id: \.id) { data in
                             ActivityCard(activity: data)
                         }
                         
@@ -132,7 +120,7 @@ struct HomeView: View {
                     .padding(.top)
                     
                     LazyVStack{
-                        ForEach(workoutMockData, id: \.id) { data in
+                        ForEach(viewmodel.workoutMockData, id: \.id) { data in
                             workoutCard(workout: data)
                         }
                     }
