@@ -11,7 +11,7 @@ import SwiftUI
 struct Fitness_BuddyApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            FitnessTabView()
         }
     }
 }
